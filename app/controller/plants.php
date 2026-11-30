@@ -316,6 +316,12 @@ class PlantsController extends BaseController {
 			$plant = $request->params()->query('plant', null);
 			$attribute = $request->params()->query('attribute', null);
 			$value = $request->params()->query('value', false);
+
+			$forbidden = ['id', 'photo'];
+
+			if (in_array($attribute, $forbidden)) {
+				throw new \Exception('Editing attribute ' . $attribute . ' is not allowed.');
+			}
 			
 			PlantsModel::editPlantAttribute($plant, $attribute, $value);
 
