@@ -1084,17 +1084,22 @@ class PlantsController extends BaseController {
 			$plant = $request->params()->query('plant');
 			$paginate = $request->params()->query('paginate', null);
 			
-			$data = PlantAttachmentModel::getForPlant($plant, $paginate)?->asArray();
-			if (is_array($data)) {
-				foreach ($data as &$item) {
-					$item['updated_at'] = date('Y-m-d', strtotime($item['updated_at']));
-					$item['created_at'] = date('Y-m-d', strtotime($item['created_at']));
-				}
+			$result = [];
+
+			$items = PlantAttachmentModel::getForPlant($plant, $paginate);
+			foreach ($items as $item) {
+				$result[] = [
+					'id' => $item->get('id'),
+					'label' => $item->get('label'),
+					'plant' => $item->get('plant'),
+					'updated_at' => date('Y-m-d', strtotime($item->get('updated_at'))),
+					'created_at' => date('Y-m-d', strtotime($item->get('created_at')))
+				];
 			}
 
 			return json([
 				'code' => 200,
-				'data' => $data
+				'data' => $result
 			]);
 		} catch (\Exception $e) {
 			return json([

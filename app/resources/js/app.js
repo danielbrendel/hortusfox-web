@@ -463,7 +463,7 @@ window.createVueInstance = function(element) {
                             let newRow = document.createElement('tr');
                             newRow.id = 'plant-attachment-table-row-' + elem.id;
                             newRow.innerHTML = `
-                                <td id="plant-attachment-item-` + elem.id + `"><a href="` + window.location.origin + '/attachments/' + elem.file + `">` + window.vue.sanitize(elem.label) + `</a></td>
+                                <td id="plant-attachment-item-` + elem.id + `"><a href="` + window.location.origin + '/plants/attachments/download/' + elem.id + `">` + window.vue.sanitize(elem.label) + `</a></td>
                                 <td>` + elem.created_at + ` / ` + elem.updated_at + `</td>
                                 <td>
                                     <span class="float-right">
