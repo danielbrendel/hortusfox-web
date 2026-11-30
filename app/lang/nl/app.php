@@ -390,7 +390,7 @@ return [
 	'attributes' => 'Attributen',
 	'attributes_visibility_hint' => 'Hier kun je kiezen welke standaard plant attributen beschikbaar zijn.',
 	'confirm_remove_task' => 'Weet je zeker dat je deze taak wilt verwijderen?',
-	'plant_photo_orientation_hint' => 'Gebruik portretmodus voor plantfoto\'s',
+	'plant_photo_orientation_hint' => 'Gebruik portretmodus voor plantfoto&#39;s',
 	'select' => 'Selecteer',
 	'custom_attribute_datatype_bool' => 'Ja/Nee waarde',
 	'custom_attribute_datatype_int' => 'Geheel getal',
