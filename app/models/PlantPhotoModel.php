@@ -78,6 +78,10 @@ class PlantPhotoModel extends \Asatru\Database\Model {
                 throw new \Exception('Invalid user');
             }
 
+            if ((!is_string($photo)) || ((strpos($photo, 'http://') === false) && (strpos($photo, 'https://') === false))) {
+                throw new \Exception('Invalid URL provided: ' . $photo);
+            }
+
             static::raw('INSERT INTO `@THIS` (plant, author, thumb, original, label) VALUES(?, ?, ?, ?, ?)', [
                 $plantId, (($user) ? $user->get('id') : 0), $photo, $photo, $label
             ]);
