@@ -519,6 +519,10 @@ class PlantsModel extends \Asatru\Database\Model {
 
             static::validateAttribute($attribute);
 
+            if ((!is_string($value)) || ((strpos($value, 'http://') === false) && (strpos($value, 'https://') === false))) {
+                throw new \Exception('Invalid URL provided: ' . $value);
+            }
+
             static::raw('UPDATE `@THIS` SET ' . $attribute . ' = ?, last_edited_user = ?, last_edited_date = CURRENT_TIMESTAMP, last_photo_date = CURRENT_TIMESTAMP WHERE id = ?', [$value, $user?->get('id'), $plantId]);
         
             if (!$api) {
