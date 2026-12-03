@@ -100,7 +100,7 @@ class IndexController extends BaseController {
 			UserModel::login($email, $password);
 
 			if ((is_string($redirect)) && (strlen($redirect) > 0)) {
-				return redirect($redirect);
+				return redirect(url($redirect));
 			}
 
 			return redirect('/');
