@@ -174,12 +174,15 @@ window.createVueInstance = function(element) {
                 document.cookie = name + '=' + value + '; path=/; expires=' + expDate.toUTCString() + ';';
             },
 
-            showEditText: function(plant, property, defval, anchor = '')
+            showEditText: function(plant, property, defval, anchor = '', inpreq = true)
             {
                 document.getElementById('inpEditTextPlantId').value = plant;
                 document.getElementById('inpEditTextAttribute').value = property;
                 document.getElementById('inpEditTextValue').value = defval;
                 document.getElementById('inpEditTextAnchor').value = anchor;
+
+                document.getElementById('inpEditTextValue').required = inpreq;
+
                 window.vue.bShowEditText = true;
             },
 

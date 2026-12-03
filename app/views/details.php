@@ -286,7 +286,7 @@
 			</div>
 
 			<div class="plant-tags-edit">
-				<a href="javascript:void(0);" onclick="window.vue.showEditText({{ $plant->get('id') }}, 'tags', '{{ $plant->get('tags') }}', 'plant-tags-anchor');">
+				<a href="javascript:void(0);" onclick="window.vue.showEditText({{ $plant->get('id') }}, 'tags', '{{ $plant->get('tags') }}', 'plant-tags-anchor', false);">
 					<i class="fas fa-edit is-color-darker"></i>
 				</a>
 			</div>
