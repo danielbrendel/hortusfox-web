@@ -431,7 +431,7 @@ return [
 	'photo_edit_url_placeholder' => 'Indtast URL...',
 	'github_repository' => 'GitHub Repository',
 	'donation_sponsoring' => 'GitHub Sponsoring',
-	'donation_kofi' => 'Buy Me a Coffee',
+	'donation_kofi' => 'Support me on Ko-fi',
 	'auto_backup' => 'Aktiver automatisk sikkerhedskopiering',
 	'auto_backup_cronjob_url' => 'Cronjob URL',
 	'backup_path' => 'Valgfri sti til at gemme backup-filer',

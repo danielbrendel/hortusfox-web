@@ -431,7 +431,7 @@ return [
 	'photo_edit_url_placeholder' => 'Digite o URL...',
 	'github_repository' => 'GitHub Repository',
 	'donation_sponsoring' => 'Patrocínio no GitHub',
-	'donation_kofi' => 'Buy Me a Coffee',
+	'donation_kofi' => 'Support me on Ko-fi',
 	'auto_backup' => 'Ativar backup automático',
 	'auto_backup_cronjob_url' => 'URL do Cronjob',
 	'backup_path' => 'Caminho opcional para armazenar arquivos de backup',

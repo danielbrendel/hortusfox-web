@@ -431,7 +431,7 @@ return [
 	'photo_edit_url_placeholder' => 'Skriv inn URL...',
 	'github_repository' => 'GitHub Repository',
 	'donation_sponsoring' => 'GitHub Sponsoring',
-	'donation_kofi' => 'Buy Me a Coffee',
+	'donation_kofi' => 'Support me on Ko-fi',
 	'auto_backup' => 'Aktiver Auto-Backup',
 	'auto_backup_cronjob_url' => 'Cronjob-URL',
 	'backup_path' => 'Valgfri bane for å lagre sikkerhetskopier',
