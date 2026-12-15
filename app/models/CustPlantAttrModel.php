@@ -140,6 +140,8 @@ class CustPlantAttrModel extends \Asatru\Database\Model {
     public static function editAttribute($id, $plant, $label, $datatype, $content, $api = false)
     {
         try {
+            $user = null;
+            
             if (!$api) {
                 $user = UserModel::getAuthUser();
                 if (!$user) {
@@ -149,7 +151,7 @@ class CustPlantAttrModel extends \Asatru\Database\Model {
 
             $exists = static::raw('SELECT * FROM `@THIS` WHERE id = ?', [$id])->first();
             if (!$exists) {
-                $id = static::addAttribute($plant, $label, $datatype, $content);
+                $id = static::addAttribute($plant, $label, $datatype, $content, $api);
             }
             
             static::raw('UPDATE `@THIS` SET label = ?, datatype = ?, content = ? WHERE id = ?', [

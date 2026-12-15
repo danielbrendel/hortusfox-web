@@ -766,15 +766,20 @@ class PlantsModel extends \Asatru\Database\Model {
 
     /**
      * @param $plantId
+     * @param $api
      * @return void
      * @throws \Exception
      */
-    public static function removePlant($plantId)
+    public static function removePlant($plantId, $api = false)
     {
         try {
-            $user = UserModel::getAuthUser();
-            if (!$user) {
-                throw new \Exception('Invalid user');
+            $user = null;
+
+            if (!$api) {
+                $user = UserModel::getAuthUser();
+                if (!$user) {
+                    throw new \Exception('Invalid user');
+                }
             }
 
             $plant = PlantsModel::getDetails($plantId);
@@ -796,8 +801,10 @@ class PlantsModel extends \Asatru\Database\Model {
 
             static::raw('DELETE FROM `@THIS` WHERE id = ?', [$plantId]);
 
-            LogModel::addLog($user->get('id'), $plant->get('name'), 'remove_plant', '');
-            TextBlockModule::deletePlant($plant->get('name'));
+            if (!$api) {
+                LogModel::addLog($user->get('id'), $plant->get('name'), 'remove_plant', '');
+                TextBlockModule::deletePlant($plant->get('name'));
+            }
         } catch (\Exception $e) {
             throw $e;
         }
