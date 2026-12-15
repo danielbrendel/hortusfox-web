@@ -272,6 +272,83 @@ class ApiController extends BaseController {
     }
 
     /**
+	 * Handles URL: /api/attribute/schema/add
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\JsonHandler
+	 */
+	public function add_attribute_schema($request)
+	{
+		try {
+			$label = $request->params()->query('label');
+			$datatype = $request->params()->query('datatype');
+			
+			CustAttrSchemaModel::addSchema($label, $datatype);
+
+			return json([
+				'code' => 200
+			]);
+		} catch (\Exception $e) {
+			return json([
+				'code' => 500,
+				'msg' => $e->getMessage()
+			]);
+		}
+	}
+
+	/**
+	 * Handles URL: /api/attribute/schema/edit
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\JsonHandler
+	 */
+	public function edit_attribute_schema($request)
+	{
+		try {
+			$id = $request->params()->query('id');
+			$label = $request->params()->query('label');
+			$datatype = $request->params()->query('datatype');
+			$active = (bool)$request->params()->query('active', 0);
+			
+			CustAttrSchemaModel::editSchema($id, $label, $datatype, $active);
+
+			return json([
+				'code' => 200
+			]);
+		} catch (\Exception $e) {
+			return json([
+				'code' => 500,
+				'msg' => $e->getMessage()
+			]);
+		}
+	}
+
+	/**
+	 * Handles URL: /api/attribute/schema/remove
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\JsonHandler
+	 */
+	public function remove_attribute_schema($request)
+	{
+		try {
+			$id = $request->params()->query('id');
+			
+			CustAttrSchemaModel::removeSchema($id);
+
+			return json([
+				'code' => 200,
+				'attrid' => $id
+			]);
+		} catch (\Exception $e) {
+			return json([
+				'code' => 500,
+				'msg' => $e->getMessage()
+			]);
+		}
+	}
+
+    /**
 	 * Handles URL: /api/plants/photo/update
 	 * 
 	 * @param Asatru\Controller\ControllerArg $request
