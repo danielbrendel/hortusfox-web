@@ -125,6 +125,13 @@ Set your preferred timezone. Default is UTC.
 APP_TIMEZONE: "UTC"
 ```
 
+You can specify whether debug mode shall be on or off. For production, this setting should be set to `false` due to error messages and their related information being disclosed to the client.
+```yaml
+# Debug mode
+# services.app.environment
+APP_DEBUG: "true"
+```
+
 If you want composer dependencies to be updated when the app container starts, set the following setting
 ```yaml
 # Update composer dependencies during start if set to true

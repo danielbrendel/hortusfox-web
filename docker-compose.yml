@@ -16,6 +16,7 @@ services:
       APP_ADMIN_EMAIL: "admin@example.com"
       APP_ADMIN_PASSWORD: "password"
       APP_TIMEZONE: "UTC"
+      APP_DEBUG: "true"
       DB_HOST: db
       DB_PORT: 3306
       DB_DATABASE: hortusfox
