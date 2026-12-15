@@ -702,6 +702,105 @@ class ApiController extends BaseController {
     }
 
     /**
+	 * Handles URL: /api/location/add
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\JsonHandler
+	 */
+	public function add_location($request)
+	{
+		try {
+			$name = $request->params()->query('name', null);
+			
+			LocationsModel::addLocation($name);
+
+			return json([
+                'code' => 200
+            ]);
+		} catch (\Exception $e) {
+			return json([
+                'code' => 500,
+                'msg' => $e->getMessage()
+            ]);
+		}
+	}
+
+    /**
+	 * Handles URL: /api/location/update
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\JsonHandler
+	 */
+	public function update_location($request)
+	{
+		try {
+			$id = $request->params()->query('id');
+			$name = $request->params()->query('name', null);
+			$active = $request->params()->query('active', 0);
+			
+			LocationsModel::editLocation($id, $name, (int)$active);
+
+			return json([
+                'code' => 200
+            ]);
+		} catch (\Exception $e) {
+			return json([
+                'code' => 500,
+                'msg' => $e->getMessage()
+            ]);
+		}
+	}
+
+    /**
+	 * Handles URL: /api/location/photo
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\JsonHandler
+	 */
+	public function set_location_photo($request)
+	{
+		try {
+			$ident = $request->params()->query('ident');
+			
+			LocationsModel::setPhoto($ident);
+
+			return json([
+                'code' => 200
+            ]);
+		} catch (\Exception $e) {
+			return json([
+                'code' => 500,
+                'msg' => $e->getMessage()
+            ]);
+		}
+	}
+
+    /**
+	 * Handles URL: /api/location/remove
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\JsonHandler
+	 */
+	public function remove_location($request)
+	{
+		try {
+			$id = $request->params()->query('id');
+			$target = $request->params()->query('target');
+			
+			LocationsModel::removeLocation($id, $target);
+
+			return json([
+                'code' => 200
+            ]);
+		} catch (\Exception $e) {
+			return json([
+                'code' => 500,
+                'msg' => $e->getMessage()
+            ]);
+		}
+	}
+
+    /**
 	 * Handles URL: /api/tasks/fetch
 	 * 
 	 * @param Asatru\Controller\ControllerArg $request
