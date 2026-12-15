@@ -6,6 +6,8 @@
  * Gateway to the workspace REST API
  */
 class ApiController extends BaseController {
+    private $apiToken = null;
+
     public function __construct()
     {
         $token = null;
@@ -26,6 +28,17 @@ class ApiController extends BaseController {
                 'invalid_token' => $token
             ])->out(true));
         }
+
+        $this->apiToken = $token;
+    }
+
+    /**
+     * @return void
+     * @throws \Exception
+     */
+    private function validateAdmin()
+    {
+        ApiModel::validateAdmin($this->apiToken);
     }
 
     /**
@@ -280,6 +293,8 @@ class ApiController extends BaseController {
 	public function add_attribute_schema($request)
 	{
 		try {
+            $this->validateAdmin();
+
 			$label = $request->params()->query('label');
 			$datatype = $request->params()->query('datatype');
 			
@@ -305,6 +320,8 @@ class ApiController extends BaseController {
 	public function edit_attribute_schema($request)
 	{
 		try {
+            $this->validateAdmin();
+
 			$id = $request->params()->query('id');
 			$label = $request->params()->query('label');
 			$datatype = $request->params()->query('datatype');
@@ -332,6 +349,8 @@ class ApiController extends BaseController {
 	public function remove_attribute_schema($request)
 	{
 		try {
+            $this->validateAdmin();
+
 			$id = $request->params()->query('id');
 			
 			CustAttrSchemaModel::removeSchema($id);
@@ -787,6 +806,8 @@ class ApiController extends BaseController {
 	public function add_location($request)
 	{
 		try {
+            $this->validateAdmin();
+
 			$name = $request->params()->query('name', null);
 			
 			LocationsModel::addLocation($name);
@@ -811,6 +832,8 @@ class ApiController extends BaseController {
 	public function update_location($request)
 	{
 		try {
+            $this->validateAdmin();
+
 			$id = $request->params()->query('id');
 			$name = $request->params()->query('name', null);
 			$active = $request->params()->query('active', 0);
@@ -837,6 +860,8 @@ class ApiController extends BaseController {
 	public function set_location_photo($request)
 	{
 		try {
+            $this->validateAdmin();
+
 			$ident = $request->params()->query('ident');
 			
 			LocationsModel::setPhoto($ident);
@@ -861,6 +886,8 @@ class ApiController extends BaseController {
 	public function remove_location($request)
 	{
 		try {
+            $this->validateAdmin();
+
 			$id = $request->params()->query('id');
 			$target = $request->params()->query('target');
 			
@@ -1361,6 +1388,8 @@ class ApiController extends BaseController {
     public function export_backup($request)
     {
         try {
+            $this->validateAdmin();
+
             $items = [
                 'locations' => (bool)$request->params()->query('locations', 0),
                 'plants' => (bool)$request->params()->query('plants', 0),
@@ -1393,6 +1422,8 @@ class ApiController extends BaseController {
     public function import_backup($request)
     {
         try {
+            $this->validateAdmin();
+            
             $items = [
                 'locations' => (bool)$request->params()->query('locations', 0),
                 'plants' => (bool)$request->params()->query('plants', 0),

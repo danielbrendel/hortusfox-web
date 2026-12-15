@@ -1843,10 +1843,20 @@ window.createVueInstance = function(element) {
                 });
             },
 
-            toggleApiKey: function(id) {
-                window.vue.ajaxRequest('post', window.location.origin + '/admin/api/' + id + '/toggle', {}, function(response) {
+            toggleApiKeyAdmin: function(id) {
+                window.vue.ajaxRequest('post', window.location.origin + '/admin/api/' + id + '/toggle/admin', {}, function(response) {
                     if (response.code == 200) {
-                        document.getElementById('api-key-checkbox-' + id).checked = response.active;
+                        document.getElementById('api-key-checkbox-admin-' + id).checked = response.admin;
+                    } else {
+                        alert(response.msg);
+                    }
+                });
+            },
+
+            toggleApiKeyActive: function(id) {
+                window.vue.ajaxRequest('post', window.location.origin + '/admin/api/' + id + '/toggle/active', {}, function(response) {
+                    if (response.code == 200) {
+                        document.getElementById('api-key-checkbox-active-' + id).checked = response.active;
                     } else {
                         alert(response.msg);
                     }

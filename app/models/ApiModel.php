@@ -71,11 +71,49 @@ class ApiModel extends \Asatru\Database\Model {
     }
 
     /**
+     * @param $token
+     * @return void
+     * @throws \Exception
+     */
+    public static function validateAdmin($token)
+    {
+        try {
+            $result = static::raw('SELECT * FROM `@THIS` WHERE token = ? AND active = 1', [$token])->first();
+            if ((!$result) || ($result->get('token') !== $token) || ($result->get('admin') == false)) {
+                throw new \Exception('Admin access denied for token: ' . $token);
+            }
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
      * @param $id
      * @return bool
      * @throws \Exception
      */
-    public static function toggleApiKey($id)
+    public static function toggleApiKeyAdmin($id)
+    {
+        try {
+            $item = static::raw('SELECT * FROM `@THIS` WHERE id = ?', [$id])->first();
+            if (!$item) {
+                throw new \Exception('No item with id ' . $id . ' exists.');
+            }
+
+            static::raw('UPDATE `@THIS` SET admin = NOT admin WHERE id = ?', [$id]);
+
+            return !(bool)$item->get('admin');
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
+     * @param $id
+     * @return bool
+     * @throws \Exception
+     */
+    public static function toggleApiKeyActive($id)
     {
         try {
             $item = static::raw('SELECT * FROM `@THIS` WHERE id = ?', [$id])->first();

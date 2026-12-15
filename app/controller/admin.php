@@ -985,17 +985,42 @@ class AdminController extends BaseController {
 	}
 
 	/**
-	 * Handles URL: /admin/api/{id}/toggle
+	 * Handles URL: /admin/api/{id}/toggle/admin
 	 * 
 	 * @param Asatru\Controller\ControllerArg $request
 	 * @return Asatru\View\JsonHandler
 	 */
-	public function toggle_api_key($request)
+	public function toggle_api_key_admin($request)
 	{
 		try {
 			$id = $request->arg('id');
 
-            $active = ApiModel::toggleApiKey((int)$id);
+            $admin = ApiModel::toggleApiKeyAdmin((int)$id);
+
+            return json([
+                'code' => 200,
+				'admin' => $admin
+            ]);
+        } catch (\Exception $e) {
+            return json([
+                'code' => 500,
+                'msg' => $e->getMessage()
+            ]);
+        }
+	}
+
+	/**
+	 * Handles URL: /admin/api/{id}/toggle/active
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\JsonHandler
+	 */
+	public function toggle_api_key_active($request)
+	{
+		try {
+			$id = $request->arg('id');
+
+            $active = ApiModel::toggleApiKeyActive((int)$id);
 
             return json([
                 'code' => 200,

@@ -158,7 +158,8 @@ return [
     array('/admin/weather/save', 'POST', 'admin@save_weather_data'),
     array('/admin/api/add', 'POST', 'admin@add_api_key'),
     array('/admin/api/{token}/remove', 'POST', 'admin@remove_api_key'),
-    array('/admin/api/{id}/toggle', 'POST', 'admin@toggle_api_key'),
+    array('/admin/api/{id}/toggle/admin', 'POST', 'admin@toggle_api_key_admin'),
+    array('/admin/api/{id}/toggle/active', 'POST', 'admin@toggle_api_key_active'),
     array('/admin/cache/clear', 'POST', 'admin@clear_cache'),
 
     /** Cronjob Controller */

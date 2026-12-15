@@ -11,6 +11,7 @@ class UpgradeModule {
      */
     private static function upgradeTo6dot5()
     {
+        ApiModel::raw('ALTER TABLE `@THIS` ADD COLUMN IF NOT EXISTS admin BOOLEAN NOT NULL DEFAULT 0');
     }
 
     /**

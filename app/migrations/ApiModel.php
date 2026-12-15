@@ -29,6 +29,7 @@ class ApiModel_Migration {
         $this->database->drop();
         $this->database->add('id INT NOT NULL AUTO_INCREMENT PRIMARY KEY');
         $this->database->add('token VARCHAR(512) NOT NULL');
+        $this->database->add('admin BOOLEAN NOT NULL DEFAULT 0');
         $this->database->add('active BOOLEAN NOT NULL DEFAULT 1');
         $this->database->add('created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP');
         $this->database->create();

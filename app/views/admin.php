@@ -1029,6 +1029,7 @@
             <thead>
                 <tr>
                     <td>{{ __('app.token') }}</td>
+                    <td>{{ __('app.admin') }}</td>
                     <td>{{ __('app.toggle') }}</td>
                     <td></td>
                 </tr>
@@ -1037,7 +1038,8 @@
                 @foreach ($api_keys as $api_key)
                 <tr id="admin-api-key-item-{{ $api_key->get('id') }}">
                     <td><span id="api-key-{{ $api_key->get('id') }}">{{ $api_key->get('token') }}</span>&nbsp;&nbsp;<a href="javascript:void(0);" onclick="window.vue.copyToClipboard(document.getElementById('api-key-{{ $api_key->get('id') }}').innerText);"><i class="far fa-copy"></i></a></td>
-                    <td><input type="checkbox" id="api-key-checkbox-{{ $api_key->get('id') }}" value="1" onclick="window.vue.toggleApiKey({{ $api_key->get('id') }}); return false;" {{ (($api_key->get('active')) ? 'checked': '') }}/>&nbsp;{{ __('app.active') }}</td>
+                    <td><input type="checkbox" id="api-key-checkbox-admin-{{ $api_key->get('id') }}" value="1" onclick="window.vue.toggleApiKeyAdmin({{ $api_key->get('id') }}); return false;" {{ (($api_key->get('admin')) ? 'checked': '') }}/>&nbsp;{{ __('app.admin') }}</td>
+                    <td><input type="checkbox" id="api-key-checkbox-active-{{ $api_key->get('id') }}" value="1" onclick="window.vue.toggleApiKeyActive({{ $api_key->get('id') }}); return false;" {{ (($api_key->get('active')) ? 'checked': '') }}/>&nbsp;{{ __('app.active') }}</td>
                     <td><a href="javascript:void(0);" onclick="if (confirm('{{ __('app.confirm_remove_api_key') }}')) { window.vue.removeApiKey('{{ $api_key->get('token') }}', '{{ $api_key->get('id') }}'); }"><i class="fas fa-trash-alt"></i></a></td>
                 </tr>
                 @endforeach
