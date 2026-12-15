@@ -72,12 +72,8 @@ require_once __DIR__ . '/vendor/danielbrendel/asatru-php-framework/src/testing.p
 //Require command handler
 require_once __DIR__ . '/vendor/danielbrendel/asatru-php-framework/src/commands.php';
 
-//Process further if in debug mode
-if ((isset($_ENV['APP_DEBUG'])) && ($_ENV['APP_DEBUG'])) {
-    Asatru\Console\handleInput($argv);
-} else {
-    echo "\033[31mCLI tool is only available in debug mode\033[39m\n";
-}
+//Pass input to console handler
+Asatru\Console\handleInput($argv);
 
 //Success, we can end script execution
 exit(0);
