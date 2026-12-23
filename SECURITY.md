@@ -16,7 +16,7 @@ We operate _For The Greater Good_, which means we want the best for our communit
 
 We enforce the following rules within our security policy:
 
-- Security vulnerabilities must be reported confidently
+- Security vulnerabilities must be reported confidentially
 - Describe the issue as precisely as possible
 - Include a step-by-step list that shows how to reproduce the issue
 - Do not attach files if not absolutely necessary
