@@ -137,7 +137,7 @@ class IndexController extends BaseController {
 	public function restore_password($request)
 	{
 		try {
-			$email = $request->params()->query('email', null);
+			$email = (string)$request->params()->query('email', null);
 
 			UserModel::restorePassword($email);
 
@@ -172,7 +172,7 @@ class IndexController extends BaseController {
 	public function reset_password($request)
 	{
 		try {
-			$token = $request->params()->query('token', null);
+			$token = (string)$request->params()->query('token', null);
 			$password = $request->params()->query('password', null);
 			$password_confirmation = $request->params()->query('password_confirmation', null);
 
