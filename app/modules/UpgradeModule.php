@@ -9,6 +9,13 @@ class UpgradeModule {
     /**
      * @return void
      */
+    private static function upgradeTo6dot7()
+    {
+    }
+
+    /**
+     * @return void
+     */
     private static function upgradeTo6dot6()
     {
         UserModel::raw('ALTER TABLE `@THIS` CONVERT TO CHARACTER SET ' . env('DB_CHARSET') . ' COLLATE utf8mb4_uca1400_as_ci');
