@@ -11,7 +11,7 @@ class UpgradeModule {
      */
     private static function upgradeTo6dot6()
     {
-        ApiModel::raw('ALTER TABLE `@THIS` ADD COLUMN IF NOT EXISTS admin BOOLEAN NOT NULL DEFAULT 0');
+        UserModel::raw('ALTER TABLE `@THIS` CONVERT TO CHARACTER SET ' . env('DB_CHARSET') . ' COLLATE utf8mb4_uca1400_as_ci');
     }
 
     /**
