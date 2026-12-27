@@ -164,7 +164,7 @@ class UserModel extends \Asatru\Database\Model {
             static::raw('UPDATE `@THIS` SET password_reset = ? WHERE id = ?', [$reset_token, $data->get('id')]);
 
             $mailobj = new Asatru\SMTPMailer\SMTPMailer();
-            $mailobj->setRecipient($email);
+            $mailobj->setRecipient($data->get('email'));
             $mailobj->setSubject(__('app.reset_password'));
             $mailobj->setView('mail/mail_layout', [['mail_content', 'mail/mailreset']], ['workspace' => app('workspace'), 'token' => $reset_token]);
             $mailobj->setProperties(mail_properties());
